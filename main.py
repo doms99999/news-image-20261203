@@ -112,8 +112,25 @@ def draw_hero_scene(draw, bx, by, bw, bh, card_id):
         p_left = bx + 45
         p_right = bx + bw - 45
         p_bottom = by + 50
+        
+        # Two small trees flanking the steps
+        for tx in [bx + 12, bx + bw - 18]:
+            draw.line([tx, step_y + 12, tx, step_y + 4], fill=NAVY, width=2)
+            draw.ellipse([tx - 6, step_y - 2, tx + 6, step_y + 8], fill=(46, 125, 50))
+            
+        # Building face behind columns (NAVY wall) with grid of small cream windows
+        draw.rectangle([p_left + 4, p_bottom + 6, p_right - 4, step_y], fill=NAVY)
+        for wy in range(p_bottom + 10, step_y - 6, 8):
+            for wx in range(p_left + 10, p_right - 10, 10):
+                draw.rectangle([wx, wy, wx + 4, wy + 5], fill=(250, 245, 232))
+
         draw.polygon([(bx + bw//2, p_top), (p_left, p_bottom), (p_right, p_bottom)], fill=NAVY)
         draw.rectangle([p_left, p_bottom, p_right, p_bottom + 6], fill=NAVY)
+        
+        # Small flag on a pole above the pediment
+        draw.line([bx + bw//2, p_top, bx + bw//2, p_top - 12], fill=NAVY, width=1)
+        draw.polygon([(bx + bw//2, p_top - 12), (bx + bw//2 + 10, p_top - 9), (bx + bw//2, p_top - 6)], fill=(179, 32, 44))
+
         # 4 distinct cream vertical columns under the pediment
         col_y1 = p_bottom + 6
         col_y2 = step_y
@@ -124,13 +141,39 @@ def draw_hero_scene(draw, bx, by, bw, bh, card_id):
             draw.rectangle([cx_curr, col_y1, cx_curr + col_w, col_y2], fill=(250, 245, 232))
             cx_curr += col_w + col_spacing
 
+        # Door between the middle columns at the steps
+        door_x = p_left + int(col_spacing * 2.5 + col_w * 2) - 4
+        draw.rectangle([door_x, step_y - 14, door_x + 8, step_y], fill=NAVY)
+
     elif card_id == 2:
         draw.rectangle([bx + 10, by + 30, bx + bw - 10, by + bh - 8], fill=(50, 130, 70))
         for sx in range(bx + 20, bx + bw - 10, 24):
             draw.rectangle([sx, by + 30, sx + 12, by + bh - 8], fill=(60, 145, 80))
+            
+        # White field lines: centre line and centre circle arc
+        draw.line([bx + bw//2, by + 30, bx + bw//2, by + bh - 8], fill=WHITE, width=1)
+        draw.arc([bx + bw//2 - 14, by + 40, bx + bw//2 + 14, by + bh - 18], start=0, end=360, fill=WHITE, width=1)
+        
+        # Row of tiny spectator dots along the top edge
+        for spx in range(bx + 12, bx + bw - 10, 6):
+            draw.point([spx, by + 32], fill=WHITE)
+            
         draw.rectangle([bx + 15, by + 45, bx + 22, by + bh - 20], outline=WHITE, width=2)
+        
+        # Net mesh (thin white cross-hatch) inside the goal frame
+        for gx in range(bx + 17, bx + 22, 2):
+            draw.line([gx, by + 45, gx, by + bh - 20], fill=WHITE, width=1)
+        for gy in range(by + 47, by + bh - 20, 3):
+            draw.line([bx + 15, gy, bx + 22, gy], fill=WHITE, width=1)
+
         draw.line([bx + 22, by + 45, bx + 32, by + 52], fill=WHITE, width=2)
         draw.line([bx + 22, by + bh - 20, bx + 32, by + bh - 24], fill=WHITE, width=2)
+        
+        # Dotted white trail behind the ball
+        for dt_x in [bx + bw//2 - 8, bx + bw//2 - 14, bx + bw//2 - 20]:
+            draw.point([dt_x, by + 59], fill=WHITE)
+            draw.point([dt_x, by + 58], fill=WHITE)
+
         draw.ellipse([bx + bw//2 - 4, by + 55, bx + bw//2 + 4, by + 63], fill=WHITE)
         for px in [bx + 25, bx + bw - 35]:
             draw.line([px, by + 55, px, by + 15], fill=NAVY, width=2)
@@ -138,6 +181,16 @@ def draw_hero_scene(draw, bx, by, bw, bh, card_id):
 
     elif card_id == 3:
         draw.rectangle([bx, by, bx + bw, by + bh], fill=(15, 25, 40))
+        
+        # Scattered small 4-point stars in the sky & small crescent moon top-right
+        for st_x, st_y in [(bx + 30, by + 10), (bx + 80, by + 12), (bx + 130, by + 8), (bx + 250, by + 14), (bx + 290, by + 8)]:
+            draw.line([st_x - 3, st_y, st_x + 3, st_y], fill=WHITE, width=1)
+            draw.line([st_x, st_y - 3, st_x, st_y + 3], fill=WHITE, width=1)
+            
+        moon_x, moon_y = bx + bw - 22, by + 14
+        draw.ellipse([moon_x - 7, moon_y - 7, moon_x + 7, moon_y + 7], fill=(230, 210, 120))
+        draw.ellipse([moon_x - 4, moon_y - 8, moon_x + 10, moon_y + 6], fill=(15, 25, 40))
+
         buildings = [
             (bx + 15, by + 35, 40, 43),
             (bx + 60, by + 20, 50, 58),
@@ -151,9 +204,22 @@ def draw_hero_scene(draw, bx, by, bw, bh, card_id):
             for wy in range(by1 + 6, by1 + bh1 - 8, 8):
                 for wx in range(bx1 + 6, bx1 + bw1 - 6, 8):
                     draw.rectangle([wx, wy, wx + 4, wy + 4], fill=(230, 210, 120))
+                    
+        # A few more lit yellow windows on darkest buildings
+        for bx1, by1, bw1, bh1 in [buildings[0], buildings[2]]:
+            for wy in range(by1 + 10, by1 + bh1 - 4, 6):
+                draw.rectangle([bx1 + 4, wy, bx1 + 8, wy + 3], fill=(230, 210, 120))
+                draw.rectangle([bx1 + bw1 - 8, wy, bx1 + bw1 - 4, wy + 3], fill=(230, 210, 120))
+
         burst_x, burst_y = bx + 180, by + 25
         draw.ellipse([burst_x - 14, burst_y - 14, burst_x + 14, burst_y + 14], fill=(220, 100, 20))
         draw.ellipse([burst_x - 7, burst_y - 7, burst_x + 7, burst_y + 7], fill=(255, 200, 50))
+        
+        # Second smaller orange explosion glow at a different building
+        burst2_x, burst2_y = bx + 85, by + 32
+        draw.ellipse([burst2_x - 10, burst2_y - 10, burst2_x + 10, burst2_y + 10], fill=(220, 100, 20))
+        draw.ellipse([burst2_x - 5, burst2_y - 5, burst2_x + 5, burst2_y + 5], fill=(255, 200, 50))
+
         for dx, dy in [(bx + 90, by + 15), (bx + 230, by + 18)]:
             draw.line([dx - 6, dy - 2, dx + 6, dy - 2], fill=WHITE, width=2)
             draw.line([dx, dy - 5, dx, dy + 2], fill=WHITE, width=2)
@@ -167,6 +233,18 @@ def draw_small_scene(draw, bx, by, bw, bh, card_id):
             ry = by + 22
             draw.polygon([(rx, ry + 16), (rx + 18, ry), (rx + 36, ry + 16)], fill=NAVY)
             draw.rectangle([rx + 4, ry + 16, rx + 32, by + bh - 4], fill=(180, 172, 155))
+            
+        # One small hut (triangle roof + rectangle) at the foot of the leftmost mountain
+        hut_rx = bx + 16
+        draw.rectangle([hut_rx + 4, by + bh - 12, hut_rx + 14, by + bh - 4], fill=NAVY)
+        draw.polygon([(hut_rx, by + bh - 12), (hut_rx + 9, by + bh - 18), (hut_rx + 18, by + bh - 12)], fill=(179, 32, 44))
+
+        # Small pale sun disc top-right & one small bird silhouette (two short arcs) in sky
+        draw.ellipse([bx + bw - 32, by + 6, bx + bw - 14, by + 24], fill=(245, 220, 170))
+        bird_x, bird_y = bx + bw // 2 - 10, by + 10
+        draw.arc([bird_x, bird_y, bird_x + 8, bird_y + 6], start=180, end=360, fill=NAVY, width=1)
+        draw.arc([bird_x + 7, bird_y, bird_x + 15, bird_y + 6], start=180, end=360, fill=NAVY, width=1)
+
         for sx in [bx + 60, bx + 130]:
             draw.ellipse([sx - 8, by + 8, sx + 8, by + 22], fill=(160, 160, 160))
             draw.ellipse([sx - 12, by + 2, sx + 4, by + 14], fill=(180, 180, 180))
@@ -188,12 +266,25 @@ def draw_small_scene(draw, bx, by, bw, bh, card_id):
 
     elif card_id == 6:
         dx, dy = bx + bw // 2, by + 24
+        # Thin dark slot on top of the ballot box
+        draw.line([dx - 10, dy + 2, dx + 10, dy + 2], fill=NAVY, width=2)
+        
         draw.arc([dx - 35, dy - 15, dx + 35, dy + 25], start=180, end=360, fill=(130, 122, 105), width=3)
         draw.rectangle([dx - 22, dy + 5, dx + 22, by + bh - 4], fill=(130, 122, 105))
         bx_paper = bx + 45
         draw.rectangle([bx_paper, by + 10, bx_paper + 100, by + bh - 4], fill=WHITE, outline=NAVY, width=1)
+        
+        # Three short horizontal lines on the ballot paper below the circles
+        for ly in [by + 36, by + 40, by + 44]:
+            draw.line([bx_paper + 12, ly, bx_paper + 85, ly], fill=(150, 150, 150), width=1)
+
         font_s = get_font(SANS_BOLD, 11)
         draw.ellipse([bx_paper + 12, by + 16, bx_paper + 28, by + 32], outline=RED, width=2)
+        
+        # Small red tick mark inside the circled '1'
+        draw.line([bx_paper + 15, by + 24, bx_paper + 19, by + 28], fill=RED, width=2)
+        draw.line([bx_paper + 19, by + 28, bx_paper + 25, by + 20], fill=RED, width=2)
+
         draw.text((bx_paper + 17, by + 17), "1", fill=NAVY, font=font_s)
         draw.ellipse([bx_paper + 55, by + 16, bx_paper + 71, by + 32], outline=NAVY, width=2)
         draw.text((bx_paper + 60, by + 17), "2", fill=NAVY, font=font_s)
@@ -263,12 +354,41 @@ def draw_small_scene(draw, bx, by, bw, bh, card_id):
         draw.rectangle([ax, ay + 12, ax + 90, by + bh - 4], fill=(150, 142, 125))
         for cx_col in [ax + 15, ax + 40, ax + 65]:
             draw.rectangle([cx_col, ay + 16, cx_col + 8, by + bh - 6], fill=NAVY)
+            
+        # Grid of small windows on the building face
+        for wy in range(ay + 18, by + bh - 8, 8):
+            for wx in range(ax + 4, ax + 85, 10):
+                if not any(cx_col <= wx <= cx_col + 8 for cx_col in [ax + 15, ax + 40, ax + 65]):
+                    draw.rectangle([wx, wy, wx + 4, wy + 4], fill=(238, 230, 214))
+
+        # Small dome (semicircle + tiny spire) on the roof centre
+        dome_cx = ax + 45
+        dome_cy = ay + 12
+        draw.arc([dome_cx - 10, dome_cy - 10, dome_cx + 10, dome_cy], start=180, end=360, fill=NAVY, width=2)
+        draw.pieslice([dome_cx - 10, dome_cy - 10, dome_cx + 10, dome_cy], 180, 360, fill=NAVY)
+        draw.line([dome_cx, dome_cy - 10, dome_cx, dome_cy - 15], fill=NAVY, width=1)
+
+        # Small vertical tricolore flag (blue-white-red stripes) on a pole above the building
+        flag_x = ax + 15
+        draw.line([flag_x, ay + 12, flag_x, ay + 2], fill=NAVY, width=1)
+        draw.rectangle([flag_x, ay + 2, flag_x + 3, ay + 7], fill=NAVY)
+        draw.rectangle([flag_x + 3, ay + 2, flag_x + 6, ay + 7], fill=WHITE)
+        draw.rectangle([flag_x + 6, ay + 2, flag_x + 9, ay + 7], fill=RED)
+
         dx, dy = bx + 115, by + 8
         draw.rectangle([dx, dy, dx + 55, dy + 32], fill=WHITE, outline=NAVY, width=1)
         draw.text((dx + 8, dy + 8), "49.3", fill=RED, font=get_font(SANS_BOLD, 14))
 
     elif card_id == 12:
         draw.arc([bx - 20, by + 26, bx + bw + 20, by + 76], start=190, end=350, fill=NAVY, width=2)
+        
+        # Second wider arc below the existing arc suggesting Earth's curve
+        draw.arc([bx - 30, by + 34, bx + bw + 30, by + 90], start=190, end=350, fill=NAVY, width=1)
+        
+        # Scatter of tiny white stars across the dark sky area
+        for st_x, st_y in [(bx + 15, by + 8), (bx + 40, by + 12), (bx + 75, by + 6), (bx + 115, by + 10), (bx + 155, by + 7), (bx + 175, by + 14)]:
+            draw.point([st_x, st_y], fill=WHITE)
+
         # Centred in upper half: sat_cx = bx + bw // 2, sat_cy = by + 17
         sat_cx, sat_cy = bx + bw // 2, by + 17
         # Dark navy body rectangle about 26x10px
@@ -284,12 +404,31 @@ def draw_small_scene(draw, bx, by, bw, bh, card_id):
 
     elif card_id == 13:
         draw.ellipse([bx + 15, by + 8, bx + 45, by + 38], fill=(240, 140, 30))
+        
+        # Short straight sun rays around the sun disc
+        sun_cx, sun_cy = bx + 30, by + 23
+        for angle_deg in range(0, 360, 45):
+            import math
+            rad = math.radians(angle_deg)
+            x1 = int(sun_cx + 16 * math.cos(rad))
+            y1 = int(sun_cy + 16 * math.sin(rad))
+            x2 = int(sun_cx + 21 * math.cos(rad))
+            y2 = int(sun_cy + 21 * math.sin(rad))
+            draw.line([x1, y1, x2, y2], fill=(240, 140, 30), width=2)
+
+        # Three wavy horizontal heat-shimmer lines above the rooftops
+        for hsy in [by + 16, by + 20, by + 24]:
+            draw.arc([bx + 55, hsy - 2, bx + 135, hsy + 2], start=0, end=180, fill=(200, 120, 20), width=1)
+            draw.arc([bx + 135, hsy - 2, bx + 175, hsy + 2], start=180, end=360, fill=(200, 120, 20), width=1)
+
         tx, ty = bx + bw - 35, by + 8
         draw.rectangle([tx, ty, tx + 8, ty + 28], outline=NAVY, width=1, fill=WHITE)
         draw.ellipse([tx - 2, ty + 24, tx + 10, ty + 36], outline=NAVY, width=1, fill=RED)
         draw.rectangle([tx + 2, ty + 12, tx + 6, ty + 28], fill=RED)
-        for rx in [bx + 55, bx + 95]:
-            draw.polygon([(rx, by + bh - 4), (rx + 18, by + 22), (rx + 36, by + bh - 4)], fill=NAVY)
+        
+        # Roof silhouettes (existing two + one more small roof silhouette between them)
+        for rx in [bx + 50, bx + 90, bx + 130]:
+            draw.polygon([(rx, by + bh - 4), (rx + 15, by + 22), (rx + 30, by + bh - 4)], fill=NAVY)
 
 def main():
     os.makedirs("/output", exist_ok=True)
@@ -364,7 +503,6 @@ def main():
         cx = 16 + 150 + i * col_w_timeline
         c_width = int(col_w_timeline)
         
-        # Auto fit size 10 down to 8.5
         size = 10.0
         while size >= 8.5:
             f_bold = get_font(SANS_BOLD, size)
@@ -446,7 +584,6 @@ def main():
         for idx, line in enumerate(headline_drawn_lines):
             draw.text((cx + 8, hy + idx * h_line_h), line, fill=NAVY, font=h_font)
         
-        # Defect 2 guarantee: dynamic summary sizing & positioning
         headline_bottom = hy + headline_height
         source_row_height = 20
         available_for_summary = (cy + ch - 8) - headline_bottom - 4 - source_row_height
@@ -484,7 +621,7 @@ def main():
 
     draw.line([16, 407, 1008, 407], fill=NAVY, width=2)
     
-    # 7. NUMBERS STRIP y410-450 (Defect 5 labels restored exactly)
+    # 7. NUMBERS STRIP y410-450
     draw.rectangle([16, 410, 1008, 450], fill=(252, 248, 238), outline=NAVY, width=1)
     draw.text((24, 423), "THE DAY\nIN NUMBERS", fill=NAVY, font=get_font(SANS_BOLD, 11))
     
@@ -507,7 +644,7 @@ def main():
 
     draw.line([16, 453, 1008, 453], fill=NAVY, width=2)
     
-    # 8. CARD ROW A y456-600 and CARD ROW B y606-750 (Defect 3 tag moved to source)
+    # 8. CARD ROW A y456-600 and CARD ROW B y606-750
     row_a_cards = [
         {
             "id": 4,
@@ -615,7 +752,6 @@ def main():
             
             draw_small_scene(draw, cx + 1, cy + 1, cw - 2, 46, card["id"])
             
-            # Kicker line: full card width, single line, auto-fit shrink min 8px
             ky = cy + 49
             max_kicker_w = cw - 12
             kicker_font = fit_single_line(draw, card["kicker"], SANS_BOLD, max_kicker_w, start_size=9.5, min_size=8.0)
@@ -674,7 +810,6 @@ def main():
             for idx, line in enumerate(best_s_lines):
                 draw.text((cx + 6, sy + int(idx * best_s_line_h)), line, fill=NAVY, font=best_s_font)
                 
-            # Bottom row: SRC: source · tag
             src_text = f"SRC: {card['source']} · {card['tag']}"
             src_font = get_font(SANS, 8.5)
             while text_width(draw, src_text, src_font) > cw - 46 and src_font.size > 7.5:
@@ -771,15 +906,14 @@ def main():
         "41 UN: Turk urges action on Lebanon report — Reuters"
     ]
 
-    # Right box of Bottom Band (x 358 to 1008) - Defect B fit by construction
     draw.rectangle([358, 756, 1008, 932], fill=(252, 248, 238), outline=NAVY, width=1)
     draw.text((370, 762), "ALSO ON 3 DECEMBER — 28 MORE STORIES", fill=NAVY, font=get_font(SERIF_BOLD, 15))
     draw.line([370, 775, 996, 775], fill=RED, width=2)
     
-    box_inner_height = 932 - 756 # 176
-    header_height = 20 # from 756 to 776
-    line_height = (box_inner_height - header_height) / 14.0 # 11.0
-    font_size = line_height - 1.5 # 9.5
+    box_inner_height = 932 - 756
+    header_height = 20
+    line_height = (box_inner_height - header_height) / 14.0
+    font_size = line_height - 1.5
     font_also = get_font(SANS, font_size)
     
     col1 = also_stories[:14]
