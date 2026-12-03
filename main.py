@@ -829,15 +829,6 @@ def main():
     map_box = (22, 778, 340, 924)
     draw.rectangle(map_box, fill=MAP_BG, outline=NAVY, width=1)
     
-    blobs = [
-        (-100, 48, 28 * 1.25, 13 * 1.25), (-85, 38, 16 * 1.25, 8 * 1.25), (-95, 30, 12 * 1.25, 6 * 1.25), (-152, 64, 10 * 1.25, 5 * 1.25), (-42, 72, 11 * 1.25, 5 * 1.25),
-        (-60, -12, 11 * 1.25, 13 * 1.25), (-70, -25, 6 * 1.25, 12 * 1.25),
-        (12, 6, 17 * 1.25, 15 * 1.25), (22, -12, 13 * 1.25, 10 * 1.25), (47, -19, 3 * 1.25, 5 * 1.25),
-        (15, 50, 13 * 1.25, 7 * 1.25), (10, 44, 8 * 1.25, 4 * 1.25), (16, 63, 9 * 1.25, 5 * 1.25), (-2, 54, 3 * 1.25, 3 * 1.25),
-        (60, 50, 25 * 1.25, 11 * 1.25), (90, 48, 22 * 1.25, 10 * 1.25), (110, 35, 16 * 1.25, 11 * 1.25), (78, 21, 7 * 1.25, 8 * 1.25), (102, 16, 6 * 1.25, 7 * 1.25), (112, -2, 12 * 1.25, 3 * 1.25), (138, 37, 4 * 1.25, 4 * 1.25), (45, 24, 8 * 1.25, 6 * 1.25),
-        (134, -25, 11 * 1.25, 7 * 1.25), (172, -42, 3 * 1.25, 3 * 1.25)
-    ]
-    
     def lonlat_to_xy(lon, lat, box):
         x0, y0, x1, y1 = box
         mw = x1 - x0
@@ -846,34 +837,49 @@ def main():
         ny = (78 - lat) / (78 - (-58))
         return int(x0 + nx * mw), int(y0 + ny * mh)
 
-    for gx in range(map_box[0] + 4, map_box[2] - 4, 4):
-        for gy in range(map_box[1] + 4, map_box[3] - 4, 4):
-            x0, y0, x1, y1 = map_box
-            nx = (gx - x0) / (x1 - x0)
-            ny = (gy - y0) / (y1 - y0)
-            lon = -170 + nx * (190 - (-170))
-            lat = 78 - ny * (78 - (-58))
-            
-            inside = False
-            for clon, clat, rlon, rlat in blobs:
-                if ((lon - clon) / rlon) ** 2 + ((lat - clat) / rlat) ** 2 <= 1.0:
-                    inside = True
-                    break
-            if inside:
-                draw.ellipse([gx, gy, gx + 1, gy + 1], fill=MAP_DOT)
+    LAND_COLOR = (180, 165, 140)
+    continents = [
+        # North America
+        [(-168, 70), (-140, 70), (-60, 70), (-55, 52), (-75, 45), (-82, 30), (-92, 16), (-115, 30), (-125, 48), (-140, 60), (-168, 65)],
+        # South America
+        [(-80, 12), (-70, 12), (-35, -5), (-38, -15), (-55, -52), (-75, -55), (-72, -35), (-81, -5)],
+        # Europe
+        [(-10, 36), (35, 36), (40, 50), (60, 55), (60, 70), (25, 70), (10, 60), (-5, 58), (-10, 50)],
+        # British Isles
+        [(-10, 58), (2, 58), (2, 50), (-10, 50)],
+        # Africa
+        [(-17, 35), (35, 32), (51, 12), (40, -10), (32, -35), (18, -35), (8, -5), (-15, 15)],
+        # Asia
+        [(40, 70), (180, 70), (180, 40), (145, 35), (105, 20), (75, 8), (60, 25), (45, 40), (40, 55)],
+        # India
+        [(68, 35), (88, 35), (82, 8), (70, 8)],
+        # SE Asia / Indonesia
+        [(95, 6), (141, 6), (141, -9), (95, -9)],
+        # Australia
+        [(113, -10), (153, -10), (153, -39), (113, -39)],
+        # Greenland
+        [(-55, 83), (-20, 83), (-18, 60), (-55, 60)]
+    ]
+
+    for poly in continents:
+        pts = [lonlat_to_xy(lon, lat, map_box) for lon, lat in poly]
+        draw.polygon(pts, fill=LAND_COLOR)
 
     pins = [
         (1, -96, 41), (2, 106, 21), (3, 30, 50), (4, 139, -4), (5, 116, 40),
-        (6, 107, -6), (7, 56, 26), (8, -4, 40), (9, -10, 21), (10, -77, 39),
-        (11, 2, 49), (12, 13, 52), (13, 151, -34)
+        (6, 107, -6), (7, 56, 26), (8, -13, 35), (9, -10, 21), (10, -77, 39),
+        (11, -4, 49), (12, 13, 57), (13, 151, -34)
     ]
     
-    font_pin = get_font(SANS_BOLD, 8)
+    font_pin = get_font(SANS_BOLD, 9)
     for pnum, plon, plat in pins:
         px, py = lonlat_to_xy(plon, plat, map_box)
-        draw.ellipse([px - 6, py - 6, px + 6, py + 6], fill=RED, outline=WHITE, width=1)
+        draw.ellipse([px - 8, py - 8, px + 8, py + 8], fill=WHITE)
+        draw.ellipse([px - 7, py - 7, px + 7, py + 7], fill=RED)
         tw = text_width(draw, str(pnum), font_pin)
-        draw.text((px - tw / 2, py - 5), str(pnum), fill=WHITE, font=font_pin)
+        ascent, descent = font_pin.getmetrics()
+        th = ascent + descent
+        draw.text((px - tw / 2, py - th / 2 - 1), str(pnum), fill=WHITE, font=font_pin)
 
     also_stories = [
         "14 Malaysia: officers held in drug probe — Malay Mail",
