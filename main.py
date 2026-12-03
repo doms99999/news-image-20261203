@@ -18,11 +18,12 @@ DATE_CHECK_BG = (253, 235, 235)
 DATE_CHECK_BORDER = (179, 32, 44)
 
 # Fonts
-SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
-SERIF_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
-SERIF_ITALIC = "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf"
-SANS = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-SANS_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+FONT_DIR = os.path.join(os.path.dirname(__file__), "fonts")
+SERIF = os.path.join(FONT_DIR, "LiberationSerif-Regular.ttf")
+SERIF_BOLD = os.path.join(FONT_DIR, "LiberationSerif-Bold.ttf")
+SERIF_ITALIC = os.path.join(FONT_DIR, "LiberationSerif-Italic.ttf")
+SANS = os.path.join(FONT_DIR, "LiberationSans-Regular.ttf")
+SANS_BOLD = os.path.join(FONT_DIR, "LiberationSans-Bold.ttf")
 
 def get_font(path, size):
     return ImageFont.truetype(path, max(6, float(size)))
